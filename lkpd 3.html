@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD JavaScript - String & Number</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2e9;
+    color: #293b2c;
+    line-height: 1.7;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #263b2b, #71896d);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #e3ebdf;
+}
+
+header .label {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-top: 20px;
+}
+
+/* NAVBAR */
+nav {
+    background: #344b35;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #c6d8b8;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px #263b2b12;
+    border: 1px solid #dce5d7;
+}
+
+.card h2 {
+    color: #344b35;
+    border-bottom: 2px solid #a8b99a;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #526d4d;
+    margin: 18px 0 10px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+/* INPUT */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8c8ae;
+    border-radius: 9px;
+    margin: 7px 0 12px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 65px;
+}
+
+label {
+    font-weight: bold;
+    color: #344b35;
+}
+
+/* CODE */
+pre {
+    background: #203126;
+    color: #dcebd4;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.answer {
+    background: #edf4e9;
+    border-left: 5px solid #71896d;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+/* BUTTON */
+button {
+    background: #344b35;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    background: #71896d;
+}
+
+.output {
+    background: #e5eee0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+    min-height: 40px;
+    font-weight: bold;
+    white-space: pre-wrap;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #cbd8c4;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #dce8d5;
+    color: #344b35;
+}
+
+/* FOOTER */
+footer {
+    background: #263b2b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+@media print {
+    nav, button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LKPD JAVASCRIPT</h1>
+    <h2>String, Number & Konversi Data</h2>
+    <p>Dasar-Dasar Pengembangan Perangkat Lunak dan Gim</p>
+    <div class="label">SMKN 1 GARUT | KELAS X</div>
+</header>
+
+<nav>
+    <a href="#identitas">Identitas</a>
+    <a href="#aktivitas1">Aktivitas 1</a>
+    <a href="#aktivitas2">Aktivitas 2</a>
+    <a href="#aktivitas3">Aktivitas 3</a>
+    <a href="#kasir">Kasir</a>
+    <a href="#tantangan">Tantangan</a>
+    <a href="#refleksi">Refleksi</a>
+</nav>
+
+<div class="container">
+
+<!-- IDENTITAS -->
+<section class="card" id="identitas">
+    <h2>01. Identitas Peserta Didik</h2>
+
+    <label>Nama Lengkap</label>
+    <input type="text" placeholder="Risanda Maulida Alqirani">
+
+    <label>Kelas / No. Absen</label>
+    <input type="text" placeholder="X PPLG 2">
+
+    <label>Tanggal</label>
+    <input type="date">
+
+    <h3>Tujuan Pembelajaran</h3>
+    <ol>
+        <li>Membedakan String dan Number.</li>
+        <li>Memahami bahwa prompt() menghasilkan String.</li>
+        <li>Menggunakan Number() dan String().</li>
+        <li>Menganalisis kesalahan tipe data.</li>
+        <li>Membuat program input dan perhitungan sederhana.</li>
+    </ol>
+</section>
+
+<!-- PETUNJUK -->
+<section class="card">
+    <h2>02. Petunjuk Kerja</h2>
+    <ol>
+        <li>Kerjakan secara mandiri.</li>
+        <li>Prediksikan hasil sebelum menjalankan kode.</li>
+        <li>Jalankan kode dan amati hasilnya.</li>
+        <li>Diskusikan melalui Think Pair Share.</li>
+        <li>Simpan file dengan nama lkpd_string_number_nama.js.</li>
+    </ol>
+</section>
+
+<!-- AKTIVITAS 1 -->
+<section class="card" id="aktivitas1">
+    <h2>03. Aktivitas 1 — Eksperimen 10 + 20</h2>
+
+    <p>Perhatikan kode berikut:</p>
+
+<pre>
+let a = "10";
+let b = "20";
+
+console.log(a + b);
+</pre>
+    <img src="akt1.png" width="100%">
+    <h3>Jawaban LKPD</h3>
+
+    <div class="answer">
+        <b>1. Apa output program?</b><br>
+        Output program adalah 1020.
+    </div>
+
+    <div class="answer">
+        <b>2. Mengapa hasil tersebut terjadi?</b><br>
+        Karena variabel a dan b bertipe String.
+        Operator + menggabungkan teks, bukan menjumlahkan angka.
+    </div>
+
+    <div class="answer">
+        <b>3. Apakah a dan b bertipe Number?</b><br>
+        Tidak. Keduanya bertipe String karena menggunakan tanda kutip.
+    </div>
+
+    <button onclick="eksperimen1()">Jalankan Program</button>
+
+    <div class="output" id="hasil1">
+        Hasil akan muncul di sini.
+    </div>
+
+    <div class="answer">
+        <b>Apakah prediksimu benar?</b><br>
+        Ya, prediksi saya benar. Hasilnya 1020 karena kedua
+        variabel digabungkan sebagai teks.
+    </div>
+</section>
+
+<!-- AKTIVITAS 2 -->
+<section class="card" id="aktivitas2">
+    <h2>04. Aktivitas 2 — Menemukan Tipe Data</h2>
+
+<pre>
+let nama = "Asep";
+let umur = 16;
+
+console.log(typeof nama);
+console.log(typeof umur);
+</pre>
+    <img src="akt-2.png" width="100%">
+
+    <table>
+        <tr>
+            <th>Variabel</th>
+            <th>Prediksi</th>
+            <th>Hasil typeof</th>
+            <th>Kesimpulan</th>
+        </tr>
+        <tr>
+            <td>nama</td>
+            <td>String</td>
+            <td>string</td>
+            <td>Data teks</td>
+        </tr>
+        <tr>
+            <td>umur</td>
+            <td>Number</td>
+            <td>number</td>
+            <td>Data angka</td>
+        </tr>
+    </table>
+
+    <button onclick="eksperimen2()">Jalankan typeof</button>
+
+    <div class="output" id="hasil2"></div>
+
+    <div class="answer">
+        <b>Temuan:</b><br>
+        String digunakan untuk menyimpan teks atau karakter.
+        Number digunakan untuk menyimpan angka yang dapat
+        digunakan dalam operasi matematika.
+    </div>
+</section>
+
+<!-- AKTIVITAS 3 -->
+<section class="card" id="aktivitas3">
+    <h2>05. Aktivitas 3 — Konversi String Menjadi Number</h2>
+
+<pre>
+let a = "10";
+let b = "20";
+
+let hasil = Number(a) + Number(b);
+
+console.log(hasil);
+</pre>
+    <img src="akt3.png" width="100%"
+
+    <div class="answer">
+        <b>Jawaban:</b><br>
+        let hasil = Number(a) + Number(b);<br><br>
+        Hasil program adalah 30.
+    </div>
+
+    <button onclick="eksperimen3()">Jalankan Program</button>
+    <div class="output" id="hasil3"></div>
+
+    <h3>Tambahan: Konversi Number menjadi String</h3>
+
+<pre>
+let angka = 25;
+let teks = String(angka);
+
+console.log(typeof teks);
+</pre>
+
+    <div class="answer">
+        String(angka) mengubah angka 25 menjadi teks.
+        Hasil typeof teks adalah string.
+    </div>
+</section>
+
+<!-- KASIR -->
+<section class="card" id="kasir">
+    <h2>06. Aktivitas 4 — Program Kasir Sederhana</h2>
+
+    <p>Masukkan harga barang dan jumlah barang untuk
+    menghitung total belanja.</p>
+
+<pre>
+let harga = Number(prompt("Masukkan harga:"));
+let jumlah = Number(prompt("Masukkan jumlah:"));
+
+let total = harga * jumlah;
+
+console.log("Total belanja = " + total);
+</pre>
+    <img src="akt4.png" width="100%"
+
+    <div class="answer">
+        <b>Jawaban bagian kode:</b><br>
+        total = harga * jumlah;
+    </div>
+
+    <label>Harga Barang (Rp)</label>
+    <input type="number" id="harga" value="15000">
+
+    <label>Jumlah Barang</label>
+    <input type="number" id="jumlah" value="2">
+
+    <button onclick="hitungKasir()">Hitung Total</button>
+
+    <div class="output" id="hasilKasir">
+        Total belanja akan muncul di sini.
+    </div>
+
+    <h3>Tabel Input Uji</h3>
+
+    <table>
+        <tr><th>Keterangan</th><th>Nilai</th></tr>
+        <tr><td>Harga</td><td>Rp15.000</td></tr>
+        <tr><td>Jumlah</td><td>2</td></tr>
+        <tr><td>Total Seharusnya</td><td>Rp30.000</td></tr>
+        <tr><td>Total Program</td><td>Rp30.000</td></tr>
+    </table>
+</section>
+
+<!-- TANTANGAN -->
+<section class="card" id="tantangan">
+    <h2>07. Tantangan — Program Hitung Nilai</h2>
+
+    <p>Menghitung rata-rata nilai tugas, UTS, dan UAS.</p>
+
+<pre>
+let tugas = Number(prompt("Nilai Tugas:"));
+let uts = Number(prompt("Nilai UTS:"));
+let uas = Number(prompt("Nilai UAS:"));
+
+let rataRata = (tugas + uts + uas) / 3;
+
+console.log("Nilai rata-rata = " + rataRata);
+</pre>
+    <img src="akt5.png"width="100%">
+
+    <h3>Algoritma Saya</h3>
+
+    <div class="answer">
+        1. Meminta input nilai tugas, UTS, dan UAS.<br>
+        2. Mengubah semua input menjadi Number.<br>
+        3. Menjumlahkan ketiga nilai lalu membaginya dengan 3.<br>
+        4. Menampilkan hasil rata-rata menggunakan console.log().
+    </div>
+
+    <h3>Simulasi Hitung Nilai</h3>
+
+    <label>Nilai Tugas</label>
+    <input type="number" id="tugas" value="85">
+
+    <label>Nilai UTS</label>
+    <input type="number" id="uts" value="80">
+
+    <label>Nilai UAS</label>
+    <input type="number" id="uas" value="90">
+
+    <button onclick="hitungNilai()">Hitung Rata-rata</button>
+
+    <div class="output" id="hasilNilai"></div>
+</section>
+
+<!-- THINK PAIR SHARE -->
+<section class="card">
+    <h2>08. Think — Pair — Share</h2>
+
+    <div class="answer">
+        <b>1. Mengapa prompt() perlu dikonversi jika hasilnya ingin dihitung?</b><br>
+        Karena prompt() menghasilkan String. Agar dapat
+        digunakan untuk perhitungan matematika, input
+        harus diubah menjadi Number.
+    </div>
+
+    <div class="answer">
+        <b>2. Apa perbedaan "10" dengan 10?</b><br>
+        "10" merupakan String, sedangkan 10 merupakan Number.
+    </div>
+
+    <div class="answer">
+        <b>3. Apa yang terjadi jika lupa Number()?</b><br>
+        Input tetap bertipe String. Jika menggunakan
+         +, nilai dapat menjadi teks.
+    </div>
+
+    <h3>Pair</h3>
+    <div class="answer">
+        Jawaban saya dan teman memiliki inti yang sama,
+        yaitu prompt() menghasilkan String dan perlu
+        dikonversi menjadi Number untuk perhitungan.
+    </div>
+
+    <h3>Share</h3>
+    <div class="answer">
+        Temuan penting saya adalah kita harus dapat 
+        membedakan kegunaan antara string dengan 
+        number agar bisa digunakan semestinya.
+    </div>
+</section>
+
+<!-- REFLEKSI -->
+<section class="card" id="refleksi">
+    <h2>09. Refleksi 3–2–1</h2>
+
+    <h3>3 Hal yang Saya Pahami</h3>
+
+    <div class="answer">
+        1. String digunakan untuk menyimpan teks.<br>
+        2. Number digunakan untuk menyimpan angka.<br>
+        3. Number() mengubah String angka menjadi Number.
+    </div>
+
+    <h3>2 Hal yang Masih Membingungkan</h3>
+
+    <div class="answer">
+        1.<br>
+        2. 
+    </div>
+
+    <h3>1 Hal yang Ingin Saya Coba</h3>
+
+    <div class="answer">
+        Saya ingin mencoba membuat program kalkulator
+        sederhana yang dapat melakukan beberapa operasi
+        matematika.
+    </div>
+</section>
+
+<!-- PENILAIAN -->
+<section class="card">
+    <h2>10. Penilaian Diri</h2>
+
+    <p>Berikan tanda centang sesuai kemampuanmu.</p>
+
+    <label><input type="checkbox" checked> Saya dapat membedakan String dan Number.</label>
+    <label><input type="checkbox" checked> Saya memahami prompt() menghasilkan String.</label>
+    <label><input type="checkbox" checked> Saya dapat menggunakan Number().</label>
+    <label><input type="checkbox" checked> Saya dapat menggunakan String().</label>
+    <label><input type="checkbox" checked> Saya dapat menemukan kesalahan tipe data.</label>
+    <label><input type="checkbox" > Saya dapat membuat program input dan hitung sederhana.</label>
+
+    <p><small>Hilangkan centang jika memilih belum.</small></p>
+</section>
+
+<!-- RUBRIK -->
+<section class="card">
+    <h2>11. Rubrik Penilaian Praktik</h2>
+
+    <table>
+        <tr>
+            <th>Aspek</th>
+            <th>4 - Sangat Baik</th>
+            <th>3 - Baik</th>
+            <th>2 - Cukup</th>
+            <th>1 - Perlu Bimbingan</th>
+        </tr>
+        <tr>
+            <td>Tipe Data</td>
+            <td>Menjelaskan dan memberi contoh.</td>
+            <td>Membedakan String/Number.</td>
+            <td>Masih ada kekeliruan.</td>
+            <td>Belum memahami.</td>
+        </tr>
+        <tr>
+            <td>Konversi</td>
+            <td>Tepat dan mandiri.</td>
+            <td>Benar dengan sedikit arahan.</td>
+            <td>Beberapa kesalahan.</td>
+            <td>Belum mampu.</td>
+        </tr>
+        <tr>
+            <td>Program</td>
+            <td>Berjalan benar dan rapi.</td>
+            <td>Sedikit kesalahan.</td>
+            <td>Berjalan sebagian.</td>
+            <td>Belum berjalan.</td>
+        </tr>
+        <tr>
+            <td>Pemecahan Masalah</td>
+            <td>Mampu menemukan dan memperbaiki error.</td>
+            <td>Mampu dengan sedikit bantuan.</td>
+            <td>Perlu banyak bantuan.</td>
+            <td>Belum mampu.</td>
+        </tr>
+    </table>
+
+    <h3>Catatan Guru</h3>
+    <textarea placeholder="Diisi oleh guru..."></textarea>
+</section>
+
+<div class="card" style="text-align:center">
+    <h2>🎉 LKPD Selesai!</h2>
+    <p>Terus belajar dan semangat mengembangkan kemampuan coding!</p>
+    <button onclick="window.print()">Cetak / Simpan PDF</button>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Kembali ke Atas
+    </button>
+</div>
+
+</div>
+
+<footer>
+    <p>LKPD JavaScript — String, Number & Konversi Data</p>
+    <p>SMKN 1 GARUT • Kelas X / Fase E</p>
+    <p>Designed with 🌿 Green Army & Sage Theme</p>
+</footer>
+
+<script>
+
+// AKTIVITAS 1
+function eksperimen1() {
+    let a = "10";
+    let b = "20";
+
+    document.getElementById("hasil1").innerHTML =
+        "Output: " + (a + b) +
+        "<br>Tipe a: " + typeof a +
+        "<br>Tipe b: " + typeof b;
+}
+
+// AKTIVITAS 2
+function eksperimen2() {
+    let nama = "Asep";
+    let umur = 16;
+
+    document.getElementById("hasil2").innerHTML =
+        "typeof nama = " + typeof nama +
+        "<br>typeof umur = " + typeof umur;
+}
+
+// AKTIVITAS 3
+function eksperimen3() {
+    let a = "10";
+    let b = "20";
+
+    let hasil = Number(a) + Number(b);
+
+    document.getElementById("hasil3").innerHTML =
+        "Hasil konversi: " + hasil;
+}
+
+// PROGRAM KASIR
+function hitungKasir() {
+    let harga = Number(document.getElementById("harga").value);
+    let jumlah = Number(document.getElementById("jumlah").value);
+
+    if (!Number.isFinite(harga) ||
+        !Number.isFinite(jumlah) ||
+        harga < 0 || jumlah < 0) {
+        document.getElementById("hasilKasir").innerHTML =
+            "Masukkan harga dan jumlah yang valid.";
+        return;
+    }
+
+    let total = harga * jumlah;
+
+    document.getElementById("hasilKasir").innerHTML =
+        "Total Belanja = Rp" +
+        total.toLocaleString("id-ID");
+}
+
+// PROGRAM HITUNG NILAI
+function hitungNilai() {
+    let tugas = Number(document.getElementById("tugas").value);
+    let uts = Number(document.getElementById("uts").value);
+    let uas = Number(document.getElementById("uas").value);
+
+    if ([tugas, uts, uas].some(
+        nilai => !Number.isFinite(nilai) || nilai < 0 || nilai > 100
+    )) {
+        document.getElementById("hasilNilai").innerHTML =
+            "Masukkan nilai antara 0 sampai 100.";
+        return;
+    }
+
+    let rataRata = (tugas + uts + uas) / 3;
+
+    document.getElementById("hasilNilai").innerHTML =
+        "Nilai Rata-rata = " + rataRata.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
